@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - MatrixWeb</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            background: #222;
+            color: #fff;
+        }
+        nav {
+            background: #333;
+            padding: 1em 0;
+            text-align: center;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #00eaff;
+        }
+        .marquee {
+            background: #00eaff;
+            color: #222;
+            font-weight: bold;
+            padding: 0.7em 0;
+            font-size: 1.1em;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 10s linear infinite;
+        }
+        @keyframes marquee {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .about-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 80px auto;
+            background: rgba(34,34,34,0.85);
+            padding: 2em;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+        }
+        .bubbles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.5;
+            background: radial-gradient(circle at 30% 30%, #00eaff 60%, #222 100%);
+            animation: moveBubble linear infinite;
+        }
+        /* Bubble animation will be set inline via JS */
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+    </nav>
+    <div class="marquee">
+        <span>Book now on WhatsApp 08032899975</span>
+    </div>
+    <div class="about-content">
+        <h1>About MatrixWeb</h1>
+        <p>
+            Welcome to MatrixWeb! We are dedicated to providing top-notch web solutions for businesses and individuals. Our team specializes in web design, development, and digital services tailored to your needs. With a focus on innovation and customer satisfaction, we help you achieve your online goals.
+        </p>
+        <p>
+            Explore our services, view our gallery, or contact us to get started!
+        </p>
+    </div>
+    <div class="bubbles"></div>
+    <script>
+        // Bubble config
+        const bubbleCount = 20;
+        const bubbles = document.querySelector('.bubbles');
+        const colors = ['#00eaff', '#fff', '#00eaff', '#fff'];
+
+        function random(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        for (let i = 0; i < bubbleCount; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = random(30, 80);
+            bubble.style.width = bubble.style.height = size + 'px';
+            bubble.style.left = random(0, window.innerWidth - size) + 'px';
+            bubble.style.top = random(0, window.innerHeight - size) + 'px';
+            bubble.style.background = `radial-gradient(circle at 30% 30%, ${colors[i % colors.length]} 60%, #222 100%)`;
+            const duration = random(8, 18);
+            const delay = random(0, 10);
+            const moveX = random(-100, 100);
+            const moveY = random(-window.innerHeight/2, window.innerHeight/2);
+            bubble.style.animation = `moveBubble ${duration}s linear infinite`;
+            bubble.style.animationDelay = `${delay}s`;
+            bubble.style.opacity = random(0.3, 0.7);
+
+            // Add custom keyframes for each bubble
+            const styleSheet = document.styleSheets[0];
+            const keyframes =
+                `@keyframes moveBubble${i} {
+                    0% { transform: translate(0,0); }
+                    100% { transform: translate(${moveX}px, ${moveY}px); }
+                }`;
+            styleSheet.insertRule(keyframes, styleSheet.cssRules.length);
+            bubble.style.animationName = `moveBubble${i}`;
+
+            bubbles.appendChild(bubble);
+        }
+    </script>
+</body>
+</html>

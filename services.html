@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #222;
+            overflow-x: hidden;
+        }
+        nav {
+            background: rgba(0,0,0,0.7);
+            padding: 20px 0;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 25px;
+            font-size: 18px;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #00e6e6;
+        }
+        .marquee {
+            width: 100%;
+            background: #00e6e6;
+            color: #222;
+            font-weight: bold;
+            font-size: 20px;
+            overflow: hidden;
+            white-space: nowrap;
+            box-sizing: border-box;
+            padding: 10px 0;
+            position: relative;
+            z-index: 2;
+        }
+        .marquee span {
+            display: inline-block;
+            animation: marquee 12s linear infinite;
+        }
+        @keyframes marquee {
+            0%   { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.5);
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00e6e6;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        ul li {
+            background: rgba(0,230,230,0.1);
+            margin: 15px 0;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+        /* Bubble background */
+        .bubbles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.5;
+            background: radial-gradient(circle at 30% 30%, #00e6e6 60%, #fff0 100%);
+            animation: moveBubble linear infinite;
+        }
+        /* Bubble animation will be set inline via JS */
+    </style>
+</head>
+<body>
+    <div class="bubbles"></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+    </nav>
+    <div class="marquee">
+        <span>Book now on WhatsApp 08032899975</span>
+    </div>
+    <div class="content">
+        <h1>Our Services</h1>
+        <ul>
+            <li>Web Design &amp; Development</li>
+            <li>Digital Marketing</li>
+            <li>Graphic Design</li>
+            <li>IT Consulting</li>
+            <li>Custom Software Solutions</li>
+        </ul>
+    </div>
+    <script>
+        // Bubble generator
+        const bubblesContainer = document.querySelector('.bubbles');
+        const bubbleColors = ['#00e6e6', '#00b3b3', '#00cccc', '#33ffff'];
+        const bubbleCount = 18;
+
+        for (let i = 0; i < bubbleCount; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 60 + 30; // 30px to 90px
+            bubble.style.width = bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + 'vw';
+            bubble.style.top = Math.random() * 100 + 'vh';
+            bubble.style.background = `radial-gradient(circle at 30% 30%, ${bubbleColors[Math.floor(Math.random()*bubbleColors.length)]} 60%, #fff0 100%)`;
+            const duration = Math.random() * 10 + 8; // 8s to 18s
+            const delay = Math.random() * 5;
+            const moveX = (Math.random() - 0.5) * 40; // -20vw to 20vw
+            const moveY = (Math.random() - 0.5) * 40; // -20vh to 20vh
+            bubble.style.animation = `moveBubble ${duration}s linear infinite`;
+            bubble.style.animationDelay = `${delay}s`;
+            bubble.style.setProperty('--moveX', moveX + 'vw');
+            bubble.style.setProperty('--moveY', moveY + 'vh');
+            bubblesContainer.appendChild(bubble);
+        }
+
+        // Add keyframes for bubble movement
+        const styleSheet = document.createElement('style');
+        styleSheet.innerHTML = `
+            @keyframes moveBubble {
+                0% {
+                    transform: translate(0,0) scale(1);
+                    opacity: 0.5;
+                }
+                50% {
+                    transform: translate(var(--moveX), var(--moveY)) scale(1.2);
+                    opacity: 0.7;
+                }
+                100% {
+                    transform: translate(0,0) scale(1);
+                    opacity: 0.5;
+                }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>

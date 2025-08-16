@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact - MatrixWeb</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Reset and base styles */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            background: #222;
+            overflow-x: hidden;
+        }
+        /* Bubble background */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        /* Navigation bar */
+        nav {
+            background: rgba(0,0,0,0.8);
+            padding: 0.5em 0;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 1.5em;
+            font-size: 1.1em;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #00c3ff;
+        }
+        /* Marquee */
+        .marquee {
+            background: #00c3ff;
+            color: #fff;
+            padding: 0.7em 0;
+            font-size: 1.1em;
+            white-space: nowrap;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+        }
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 15s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        /* Contact form */
+        .contact-container {
+            max-width: 500px;
+            margin: 3em auto;
+            background: rgba(255,255,255,0.95);
+            padding: 2em;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+        .contact-container h2 {
+            margin-top: 0;
+            color: #222;
+            text-align: center;
+        }
+        .contact-container form {
+            display: flex;
+            flex-direction: column;
+        }
+        .contact-container label {
+            margin: 1em 0 0.3em 0;
+            color: #333;
+        }
+        .contact-container input,
+        .contact-container textarea,
+        .contact-container select {
+            padding: 0.7em;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1em;
+            margin-bottom: 1em;
+        }
+        .contact-container button {
+            background: #00c3ff;
+            color: #fff;
+            border: none;
+            padding: 0.9em;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .contact-container button:hover {
+            background: #0099cc;
+        }
+        @media (max-width: 600px) {
+            .contact-container {
+                margin: 1em;
+                padding: 1em;
+            }
+            nav a {
+                margin: 0 0.7em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Bubble background -->
+    <div id="bubbles"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+    </nav>
+
+    <!-- Marquee -->
+    <div class="marquee">
+        <span>
+            Book Now &nbsp; | &nbsp; 08032899975 &nbsp; | &nbsp; matrixprint@gmail.com &nbsp; | &nbsp; 11 Emmanuel High Street, Lagos
+        </span>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-container">
+        <h2>Job Booking Form</h2>
+        <form>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required>
+
+            <label for="service">Service Required</label>
+            <select id="service" name="service" required>
+                <option value="">Select a service</option>
+                <option value="printing">Printing</option>
+                <option value="design">Design</option>
+                <option value="branding">Branding</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="details">Job Details</label>
+            <textarea id="details" name="details" rows="4" required></textarea>
+
+            <button type="submit">Book Job</button>
+        </form>
+    </div>
+
+    <!-- Bubble animation script -->
+    <script>
+        const bubbleColors = ['#00c3ff', '#fff', '#aeefff', '#b3e0ff', '#e0f7fa'];
+        const bubbleCount = 25;
+        const bubbles = [];
+
+        function randomBetween(a, b) {
+            return a + Math.random() * (b - a);
+        }
+
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = randomBetween(20, 60);
+            bubble.style.width = bubble.style.height = size + 'px';
+            bubble.style.background = bubbleColors[Math.floor(Math.random() * bubbleColors.length)];
+            bubble.style.left = randomBetween(0, window.innerWidth - size) + 'px';
+            bubble.style.top = randomBetween(0, window.innerHeight - size) + 'px';
+            bubble.dataset.dx = randomBetween(-0.7, 0.7);
+            bubble.dataset.dy = randomBetween(-0.5, 0.5);
+            document.getElementById('bubbles').appendChild(bubble);
+            bubbles.push(bubble);
+        }
+
+        for (let i = 0; i < bubbleCount; i++) createBubble();
+
+        function animateBubbles() {
+            for (const bubble of bubbles) {
+                let x = parseFloat(bubble.style.left);
+                let y = parseFloat(bubble.style.top);
+                let dx = parseFloat(bubble.dataset.dx);
+                let dy = parseFloat(bubble.dataset.dy);
+                const size = parseFloat(bubble.style.width);
+
+                x += dx;
+                y += dy;
+
+                // Bounce off edges
+                if (x < 0 || x > window.innerWidth - size) bubble.dataset.dx = -dx;
+                if (y < 0 || y > window.innerHeight - size) bubble.dataset.dy = -dy;
+
+                bubble.style.left = Math.max(0, Math.min(window.innerWidth - size, x)) + 'px';
+                bubble.style.top = Math.max(0, Math.min(window.innerHeight - size, y)) + 'px';
+            }
+            requestAnimationFrame(animateBubbles);
+        }
+        animateBubbles();
+
+        // Responsive bubbles on resize
+        window.addEventListener('resize', () => {
+            for (const bubble of bubbles) {
+                const size = parseFloat(bubble.style.width);
+                bubble.style.left = Math.max(0, Math.min(window.innerWidth - size, parseFloat(bubble.style.left))) + 'px';
+                bubble.style.top = Math.max(0, Math.min(window.innerHeight - size, parseFloat(bubble.style.top))) + 'px';
+            }
+        });
+    </script>
+</body>
+</html>

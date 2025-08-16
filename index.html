@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MatrixWeb Landing Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            background: #181f2a;
+        }
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.5;
+            pointer-events: none;
+            animation: moveBubble linear infinite;
+        }
+        nav {
+            background: rgba(24, 31, 42, 0.95);
+            padding: 20px 0;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 25px;
+            font-size: 1.2em;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #00c3ff;
+        }
+        .marquee {
+            width: 100%;
+            background: #00c3ff;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 10px 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+        }
+        .marquee span {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 12s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%);}
+            100% { transform: translateX(-100%);}
+        }
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin-top: 80px;
+            color: #fff;
+        }
+        .content h1 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .content p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            color: #cfd8dc;
+        }
+        @media (max-width: 600px) {
+            nav a { margin: 0 10px; font-size: 1em;}
+            .content h1 { font-size: 2em;}
+            .content p { font-size: 1em;}
+        }
+    #bubbleCanvas {
+        position: fixed;
+        top: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 1;
+    }
+    </style>
+</head>
+<body>
+    <canvas id="bubbleCanvas"></canvas>
+    <nav>
+        <a href="#">Home</a>
+        <a href="about.html">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Services</a>
+        <a href="#">Gallery</a>
+    </nav>
+    <div class="marquee">
+        <span>Book now on WhatsApp 08032899975</span>
+    </div>
+    <div class="content">
+        <h1>Welcome to MatrixWeb</h1>
+        <p>Your one-stop solution for web design, development, and digital services.</p>
+    </div>
+    <script>
+        // Bubble animation
+        const canvas = document.getElementById('bubbleCanvas');
+        const ctx = canvas.getContext('2d');
+        let bubbles = [];
+        let w = window.innerWidth;
+        let h = window.innerHeight;
+
+        function resizeCanvas() {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w;
+            canvas.height = h;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function randomColor() {
+            const colors = ['#00c3ff', '#ffb347', '#ff5e62', '#43e97b', '#38f9d7', '#e0c3fc'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function createBubble() {
+            return {
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: 10 + Math.random() * 40,
+                dx: (Math.random() - 0.5) * 0.7,
+                dy: (Math.random() - 0.5) * 0.7,
+                color: randomColor(),
+                opacity: 0.2 + Math.random() * 0.3
+            };
+        }
+
+        function initBubbles(num) {
+            bubbles = [];
+            for (let i = 0; i < num; i++) {
+                bubbles.push(createBubble());
+            }
+        }
+
+        function drawBubbles() {
+            ctx.clearRect(0, 0, w, h);
+            for (let b of bubbles) {
+                ctx.globalAlpha = b.opacity;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, 2 * Math.PI);
+                ctx.fillStyle = b.color;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+                b.x += b.dx;
+                b.y += b.dy;
+                // Bounce off edges
+                if (b.x < -b.r) b.x = w + b.r;
+                if (b.x > w + b.r) b.x = -b.r;
+                if (b.y < -b.r) b.y = h + b.r;
+                if (b.y > h + b.r) b.y = -b.r;
+            }
+            requestAnimationFrame(drawBubbles);
+        }
+
+        initBubbles(30);
+        drawBubbles();
+    </script>
+</body>
+</html></html>
